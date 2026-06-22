@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Decklab</title>
+  <meta name="description" content="Decklab — coach AI non ufficiale per il Pokemon TCG. Importa il tuo Battle Log e ricevi una review delle tue mosse." />
+  <meta name="theme-color" content="#0f1320" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="wordmark">Decklab</div>
+    <p class="tagline">Coach per il Pokemon TCG (non ufficiale)</p>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="app-footer">
+    <p class="disclaimer">
+      Decklab is an unofficial, independent application. It is not produced by, endorsed by, sponsored by, supported
+      by, or affiliated with The Pokémon Company International, Nintendo, Game Freak or Creatures. "Pokémon" and all
+      related names, card text, and card images are trademarks and copyrighted materials of their respective owners.
+    </p>
+  </footer>
+
+  <script type="module">
+    import "./js/app.js";
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Service worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

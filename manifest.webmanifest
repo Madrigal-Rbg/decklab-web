@@ -1,0 +1,13 @@
+{
+  "name": "Decklab",
+  "short_name": "Decklab",
+  "description": "Coach AI non ufficiale per il Pokemon TCG: importa il tuo Battle Log e ricevi una review delle tue mosse.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1320",
+  "theme_color": "#0f1320",
+  "icons": []
+}
