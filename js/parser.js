@@ -134,6 +134,10 @@ const RULES_IT = [
   [/^(.+?) ha vinto il lancio della moneta$/, (m) => ev('coin_win', { player: m[1] })],
   [/^(.+?) ha deciso di andare per (primo|secondo)$/, (m) => ev('go_order', { player: m[1], order: m[2] === 'primo' ? 'first' : 'second' })],
   [/^(.+?) ha lanciato una moneta con risultato (testa|croce)$/, (m) => ev('coin_flip', { player: m[1], result: m[2] })],
+  // mulligan ("mano perdente"; logged cumulatively: 1, then "2 mani perdenti", ...)
+  [/^(.+?) ha dichiarato una mano perdente$/, (m) => ev('mulligan', { player: m[1], count: 1 })],
+  [/^(.+?) ha dichiarato (\d+) mani perdenti$/, (m) => ev('mulligan', { player: m[1], count: Number(m[2]) })],
+  [/^Carte mostrate per la mano perdente: (\d+)$/, (m, s) => ev('mulligan_reveal', { n: Number(m[1]), known: s.cards.length > 0 })],
   // draws (specific -> generic)
   [/^(.+?) ha pescato (\d+) carte come mano d'apertura$/, (m, s) => ev('draw_opening', { player: m[1], count: Number(m[2]), known: s.cards.length > 0 })],
   [/^(\d+) carte pescate$/, (m) => ev('draw_detail', { count: Number(m[1]) })],
@@ -190,6 +194,7 @@ const RULES_IT = [
   // misc / game end
   [/^La carta (.+?) è stata attivata$/, (m) => ev('activated', { what: m[1] })],
   [/^(.+?) ha terminato il proprio turno$/, (m) => ev('end_turn', { player: m[1] })],
+  [/^(.+?) non ha effettuato un'azione in tempo$/, (m) => ev('inactive', { player: m[1] })],
   [/^Hai concesso la vittoria all'avversario\. (.+?) ha vinto$/, (m) => ev('game_end', { winner: m[1], reason: 'concede' })],
   [/^Tutte le carte Premio sono state prese\. (.+?) ha vinto$/, (m) => ev('game_end', { winner: m[1], reason: 'prizes' })],
   [/(?:^|\. )([^.]+?) ha vinto$/, (m) => ev('game_end', { winner: m[1], reason: 'win' })],
