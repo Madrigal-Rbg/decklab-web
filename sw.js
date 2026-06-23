@@ -1,7 +1,7 @@
 // Decklab service worker.
 // Cache name is VERSIONED — bump 'decklab-vN' on EVERY deploy so users never
 // get stuck on stale code (the #1 "shipped but old build" bug).
-const CACHE_NAME = "decklab-v3";
+const CACHE_NAME = "decklab-v4";
 
 // App shell: precache the entry document, styles, and every ES module the app
 // boots from. Keep this list in sync with web/ as modules are added.
