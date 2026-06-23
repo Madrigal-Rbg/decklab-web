@@ -32,7 +32,7 @@ export function renderImport(container, ctx) {
 
       <form id="import-form" novalidate>
         <label class="field-label" for="log-input">
-          Incolla qui il tuo Battle Log di TCG Live (in inglese)
+          Incolla qui il tuo Battle Log di TCG Live (in italiano o inglese)
         </label>
         <textarea
           id="log-input"
@@ -40,7 +40,7 @@ export function renderImport(container, ctx) {
           rows="16"
           spellcheck="false"
           autocomplete="off"
-          placeholder="Setup&#10;Turn # 1 - ...'s Turn&#10;..."
+          placeholder="Allestimento&#10;Turno di ...&#10;..."
         ></textarea>
 
         <div id="import-status" class="status" role="status" aria-live="polite"></div>
